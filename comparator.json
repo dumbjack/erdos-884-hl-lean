@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos884.erdos_884_false_of_hardy_littlewood"
+  ],
+  "enable_nanoda": false
+}

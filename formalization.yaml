@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: Erdős Problem 884 — Conditional Disproof under Hardy–Littlewood
+  description: Lean 4 formalization by Gemini Neon of Erdos884.erdos_884_false_of_hardy_littlewood
+    from google-deepmind/formal-conjectures, proving Terence Tao's (2025) theorem
+    that the qualitative Hardy–Littlewood prime tuples conjecture implies ¬Erdos884Prop
+    for reciprocal sums of pairwise versus consecutive divisor gaps.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N37
+  - 11A25
+sources:
+- title: On the sum of reciprocals of gaps between divisors
+  authors:
+  - Terence Tao
+  location: https://terrytao.wordpress.com/wp-content/uploads/2025/09/erdos-884.pdf (September 2025, Theorem 1.1)
+  type: paper
+  relationship: formalizes
+  note: Proves that the qualitative Hardy–Littlewood prime tuples conjecture implies
+    Erdős Problem #884 is false.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/884.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/884.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos884.erdos_884_false_of_hardy_littlewood.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/884.lean
+  relationship: adapts
+  note: Adapted sumDivisorInvPairwiseDifference, sumDivisorInvConsecutiveDifference,
+    Erdos884Prop, and Erdos884.erdos_884_false_of_hardy_littlewood.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos884.erdos_884_false_of_hardy_littlewood
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos884
+  statements:
+  - name: erdos_884_false_of_hardy_littlewood
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/884.lean.
